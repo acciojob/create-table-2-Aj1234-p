@@ -4,7 +4,13 @@ function createTable() {
 button.classList.add('shown-up');
 const rn = prompt("Input number of rows");
 const rc = prompt("Input number of columns");
-  for (let i = 0; i < parseInt(rn); i++) {
+if(parseInt(rn)<0 || parseInt(rc)<0 || parseInt(rn)<0 && parseInt(rc)<0){
+  return;
+}
+for(let ch of rn) if(ch.toLowerCase()>='a' && ch.toLowerCase()<='z') return;
+for(let ch of rc) if(ch.toLowerCase()>='a' && ch.toLowerCase()<='z') return;
+ 
+	for (let i = 0; i < parseInt(rn); i++) {
     let tableRow = document.createElement("tr");
     for (let j = 0; j < parseInt(rc); j++) {
       let tableData;
